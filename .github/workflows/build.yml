@@ -43,7 +43,7 @@ jobs:
             https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-android-arm64-universal.tar.gz \
             -o /tmp/stockfish/engine.tar.gz
           tar -xzf /tmp/stockfish/engine.tar.gz -C /tmp/stockfish
-          ENGINE="$(find /tmp/stockfish -type f -name stockfish -perm -u+x | head -n 1)"
+          ENGINE="$(find /tmp/stockfish -type f \( -name 'stockfish' -o -name 'stockfish-android-*' \) | head -n 1)"
           test -n "$ENGINE"
           cp "$ENGINE" app/src/main/assets/engine/arm64-v8a/stockfish
           chmod 755 app/src/main/assets/engine/arm64-v8a/stockfish
