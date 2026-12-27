@@ -34,18 +34,18 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
+     
       - name: Download Stockfish ARM64
         run: |
-          mkdir -p app/src/main/assets/engine/arm64-v8a /tmp/stockfish
+          mkdir -p app/src/main/jniLibs/arm64-v8a /tmp/stockfish
           curl -fL --retry 3 \
             https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-android-arm64-universal.tar.gz \
             -o /tmp/stockfish/engine.tar.gz
           tar -xzf /tmp/stockfish/engine.tar.gz -C /tmp/stockfish
           ENGINE="$(find /tmp/stockfish -type f \( -name 'stockfish' -o -name 'stockfish-android-*' \) | head -n 1)"
           test -n "$ENGINE"
-          cp "$ENGINE" app/src/main/assets/engine/arm64-v8a/stockfish
-          chmod 755 app/src/main/assets/engine/arm64-v8a/stockfish
+          cp "$ENGINE" app/src/main/jniLibs/arm64-v8a/libstockfish.so
+          chmod 755 app/src/main/jniLibs/arm64-v8a/libstockfish.so
 
       - name: Build APK
         run: gradle --no-daemon assembleDebug
